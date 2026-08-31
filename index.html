@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Danny’s Jamaica exercise to a scalable policy-action ontology</title>
+  <style>
+    :root {
+      --ink: #102353;
+      --ink-soft: #455372;
+      --teal: #087c7c;
+      --teal-dark: #076566;
+      --teal-wash: #edf8f7;
+      --ochre: #c66b00;
+      --ochre-wash: #fff7e9;
+      --line: #c9d0da;
+      --line-strong: #8793a7;
+      --paper: #ffffff;
+      --muted: #f5f7fa;
+      --max: 1500px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: #e9edf2;
+      color: var(--ink);
+      font-family: var(--sans);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-size: 15px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .brief {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 24px auto;
+      padding: 38px 44px 30px;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(16, 35, 83, 0.10);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: none;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font: 700 clamp(34px, 2.7vw, 44px)/1.02 var(--serif);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      color: var(--ink);
+      font: 700 23px/1.15 var(--serif);
+      letter-spacing: -0.012em;
+    }
+
+    h3 {
+      margin-bottom: 5px;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 1.5vw, 23px);
+      letter-spacing: 0.01em;
+    }
+
+    .meta {
+      margin: 12px 0 0;
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .rule {
+      height: 1px;
+      margin: 20px 0 18px;
+      background: var(--line-strong);
+    }
+
+    .opening {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(440px, 0.95fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .opening > section + section {
+      padding-left: 38px;
+      border-left: 1px solid var(--line);
+    }
+
+    .section-lead {
+      margin: -7px 0 13px;
+      color: var(--ochre);
+      font-weight: 700;
+    }
+
+    .materials {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: material;
+    }
+
+    .materials li {
+      min-width: 0;
+      counter-increment: material;
+    }
+
+    .materials h3::before {
+      content: counter(material) ". ";
+      color: var(--ochre);
+    }
+
+    .materials p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.36;
+    }
+
+    .danny-principles {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+      padding: 13px 15px;
+      background: var(--ochre-wash);
+      border-left: 3px solid var(--ochre);
+    }
+
+    .danny-principles strong {
+      flex: 0 0 115px;
+      color: var(--ochre);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .danny-principles p {
+      margin: 0;
+      color: #65441d;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .snapshot-intro {
+      margin: -7px 0 12px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      padding: 10px 12px 9px 0;
+    }
+
+    .stat + .stat {
+      padding-left: 15px;
+      border-left: 1px solid var(--line);
+    }
+
+    .stat b {
+      display: block;
+      font: 700 36px/1 var(--serif);
+      letter-spacing: -0.035em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stance-line {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+
+    .stance-line p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .stance-line b {
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .status-summary {
+      margin: -3px 0 11px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .status-summary strong {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .package-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .package-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 7px;
+      align-items: start;
+    }
+
+    .package-list b {
+      color: var(--ochre);
+      font-size: 16px;
+      text-align: right;
+    }
+
+    .bridge {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 18px 0 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bridge article {
+      padding: 12px 18px 13px 0;
+    }
+
+    .bridge article + article {
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
+    }
+
+    .bridge .label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+    }
+
+    .bridge p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .model {
+      margin-top: 18px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: minmax(170px, 0.86fr) 40px minmax(210px, 1fr) 52px minmax(245px, 1.15fr) 52px minmax(215px, 1fr);
+      align-items: center;
+      gap: 0;
+    }
+
+    .sources {
+      display: grid;
+      gap: 8px;
+    }
+
+    .source-box,
+    .stage-box {
+      position: relative;
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+    }
+
+    .source-box {
+      padding: 10px 12px;
+      color: var(--ink);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .source-box strong { display: block; }
+
+    .stage-box {
+      min-height: 116px;
+      padding: 25px 18px 15px;
+      border-color: var(--teal);
+      text-align: center;
+    }
+
+    .stage-box .step {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 25px;
+      height: 25px;
+      transform: translateX(-50%);
+      background: var(--paper);
+      color: var(--teal-dark);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 23px;
+      border: 1px solid var(--teal);
+      border-radius: 50%;
+    }
+
+    .stage-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--teal-dark);
+      font-size: 14px;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+
+    .stage-box p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.36;
+    }
+
+    .arrow {
+      position: relative;
+      height: 2px;
+      background: var(--teal);
+    }
+
+    .arrow::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      transform: translateY(-50%) rotate(45deg);
+      border-top: 2px solid var(--teal);
+      border-right: 2px solid var(--teal);
+    }
+
+    .sources + .arrow { background: var(--ink); }
+    .sources + .arrow::after { border-color: var(--ink); }
+
+    .action-wrap {
+      position: relative;
+    }
+
+    .theme-rail {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      min-width: 210px;
+      width: max-content;
+      padding: 7px 18px;
+      transform: translateX(-50%);
+      color: var(--ochre);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.055em;
+      text-align: center;
+      text-transform: uppercase;
+      background: var(--ochre-wash);
+      border: 1px solid #e4bd82;
+      white-space: nowrap;
+    }
+
+    .theme-rail::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      height: 13px;
+      border-left: 1px solid var(--ochre);
+    }
+
+    .provenance {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin: 48px 0 0;
+      color: var(--teal-dark);
+    }
+
+    .provenance::before,
+    .provenance::after {
+      content: "";
+      height: 1px;
+      background: repeating-linear-gradient(90deg, var(--teal) 0 5px, transparent 5px 9px);
+    }
+
+    .provenance p {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .provenance span {
+      color: var(--ink);
+      text-transform: none;
+    }
+
+    .ontology {
+      margin-top: 17px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .ontology-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+    }
+
+    .ontology-card {
+      min-width: 0;
+      background: var(--paper);
+    }
+
+    .ontology-card + .ontology-card { border-left: 1px solid var(--line); }
+
+    .ontology-card header {
+      padding: 9px 16px;
+      background: var(--teal-dark);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.035em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .ontology-card .question {
+      min-height: 57px;
+      margin: 0;
+      padding: 10px 15px;
+      color: var(--ink);
+      font: 700 15px/1.3 var(--serif);
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage-body {
+      min-height: 360px;
+      padding: 15px 18px 17px;
+      background: #fbfcfd;
+    }
+
+    .assignment-note {
+      min-height: 58px;
+      margin: 0 0 11px;
+      padding-bottom: 10px;
+      color: var(--ink-soft);
+      font-size: 10.5px;
+      line-height: 1.42;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .assignment-note strong {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .pseudo-code {
+      margin: 0;
+      color: var(--ink);
+      font: 600 10.5px/1.52 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .pseudo-code .type { color: var(--teal-dark); font-weight: 800; }
+    .pseudo-code .comment { color: #7a6a52; font-weight: 500; }
+
+    .questions {
+      display: grid;
+      grid-template-columns: 190px repeat(3, 1fr);
+      margin-top: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .questions h2 {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 12px 15px;
+      font: 700 15px/1.25 var(--serif);
+      border-right: 1px solid var(--line);
+    }
+
+    .questions p {
+      position: relative;
+      margin: 0;
+      padding: 12px 14px 12px 39px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.36;
+    }
+
+    .questions p + p { border-left: 1px solid var(--line); }
+
+    .questions b {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      color: var(--teal);
+      font: 700 20px/1 var(--serif);
+    }
+
+    .footnote {
+      margin: 12px 0 0;
+      color: #6d7789;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .footnote p { margin: 0; }
+
+    @media (max-width: 1100px) {
+      .brief { padding: 30px 28px 26px; }
+      .opening { grid-template-columns: 1fr; gap: 22px; }
+      .opening > section + section { padding: 0; border-left: 0; }
+      .materials { grid-template-columns: repeat(2, 1fr); }
+      .flow {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .arrow { width: 2px; height: 26px; margin: 0 auto; }
+      .arrow::after {
+        top: auto;
+        right: auto;
+        bottom: -1px;
+        left: 50%;
+        transform: translateX(-50%) rotate(135deg);
+      }
+      .theme-rail {
+        position: static;
+        margin-top: 9px;
+        min-width: 0;
+        width: auto;
+        transform: none;
+        white-space: normal;
+      }
+      .theme-rail::before { display: none; }
+      .provenance { margin-top: 22px; }
+      .ontology-grid { grid-template-columns: 1fr; }
+      .ontology-card + .ontology-card { border-left: 0; border-top: 1px solid var(--line); }
+      .assignment-note { min-height: 0; }
+      .questions { grid-template-columns: 1fr; }
+      .questions h2, .questions p + p { border: 0; border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 650px) {
+      .brief { width: 100%; margin: 0; padding: 24px 18px; box-shadow: none; }
+      .materials, .bridge, .stance-line, .package-list { grid-template-columns: 1fr; }
+      .stage-body { min-height: 0; }
+      .bridge article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .stat b { font-size: 30px; }
+    }
+
+    @media print {
+      @page { size: A3 landscape; margin: 8mm; }
+      html, body { background: white; }
+      body { font-size: 11px; }
+      .brief {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      h1 { font-size: 38px; }
+      .subtitle { font-size: 16px; }
+      .materials p, .bridge p, .stage-box p, .source-box, .snapshot-intro,
+      .package-list, .stance-line p { font-size: 9px; }
+      .assignment-note, .questions p { font-size: 8px; }
+      .stage-body { min-height: 270px; }
+      .pseudo-code { font-size: 7.5px; }
+      .ontology-card .question { min-height: 44px; font-size: 12px; }
+      .footnote { font-size: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="brief">
+    <header>
+      <h1>From Danny’s Jamaica exercise to a scalable policy-action ontology</h1>
+      <p class="subtitle">A working synthesis for today’s discussion</p>
+      <p class="meta">Jamaica 2025 Article IV consultation · Discussion anchor · 31 August 2026</p>
+    </header>
+
+    <div class="rule"></div>
+
+    <div class="opening">
+      <section aria-labelledby="danny-heading">
+        <h2 id="danny-heading">What Danny gave us</h2>
+        <p class="section-lead">A checked human-reference foundation we can now scale.</p>
+        <ol class="materials">
+          <li>
+            <h3>Jamaica report</h3>
+            <p>The 2025 Article IV source text: Policy Discussions plus Staff Appraisal.</p>
+          </li>
+          <li>
+            <h3>Extraction protocol</h3>
+            <p>Operational rules for tasks, actions, packages, evidence, stance, and status.</p>
+          </li>
+          <li>
+            <h3>Worked examples</h3>
+            <p>Concrete edge cases showing where source-grounded judgment matters.</p>
+          </li>
+          <li>
+            <h3>Checked workbook</h3>
+            <p>A complete human hierarchy with row-level quotations and provenance.</p>
+          </li>
+          <li>
+            <h3>WB taxonomy</h3>
+            <p>A shared classification language for connecting interventions to themes.</p>
+          </li>
+        </ol>
+        <div class="danny-principles">
+          <strong>The core move</strong>
+          <p>Extract the smallest self-contained policy activities; preserve who said what, stance, status, and exact evidence; then build actions and packages without forcing every item into a group.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="snapshot-heading">
+        <h2 id="snapshot-heading">Evidence snapshot <small style="font: 500 12px/1 var(--sans); color: var(--ink-soft);">from Danny’s checked workbook</small></h2>
+        <p class="snapshot-intro">The exercise turns one country report into a compact, inspectable policy inventory.</p>
+        <div class="stat-grid" aria-label="Workbook hierarchy counts">
+          <div class="stat"><b>127</b><span>source-grounded tasks</span></div>
+          <div class="stat"><b>30</b><span>policy actions</span></div>
+          <div class="stat"><b>4</b><span>policy packages</span></div>
+        </div>
+        <div class="stance-line">
+          <p><b>95</b> reported by the authorities</p>
+          <p><b>32</b> recommended by IMF staff</p>
+        </div>
+        <p class="status-summary"><strong>Status:</strong> 47 implemented/completed · 45 not started · 33 ongoing · 2 not clear</p>
+        <ul class="package-list" aria-label="Danny's policy packages">
+          <li><b>7</b><span>Strengthen fiscal institutions and fiscal management</span></li>
+          <li><b>6</b><span>Strengthen monetary and FX policy framework</span></li>
+          <li><b>6</b><span>Advance financial-sector stability and supervision</span></li>
+          <li><b>11</b><span>Remove supply-side constraints to growth</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="bridge" aria-label="How Danny's work advanced the project">
+      <article>
+        <span class="label">What we already had</span>
+        <p>A staged, source-grounded flow with explicit provenance, agent assignments, deterministic validation, and recoverable evidence.</p>
+      </article>
+      <article>
+        <span class="label">What Danny made concrete</span>
+        <p>The domain objects, row-level fields, grouping logic, source roles, theme taxonomy, and a checked end-to-end benchmark.</p>
+      </article>
+      <article>
+        <span class="label">What the first replication taught us</span>
+        <p>Across aligned rows, actor and stance agreed 99.1%; the meaningful differences were task granularity and hierarchy design. That is the proposal below.</p>
+      </article>
+    </section>
+
+    <section class="model" aria-labelledby="model-heading">
+      <h2 id="model-heading">The proposed shared model</h2>
+      <div class="flow" aria-label="Sources flow into tasks, actions, and packages; World Bank themes classify policy actions">
+        <div class="sources">
+          <div class="source-box"><strong>Policy Discussions</strong>Authorities’ plans and IMF recommendations, routed by section</div>
+          <div class="source-box"><strong>Staff Appraisal</strong>A separate reading with a distinct source role</div>
+        </div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="stage-box">
+          <span class="step">1</span>
+          <strong>Source-grounded tasks</strong>
+          <p>Executable activities stated in one source location, retaining its voice, stance, status, and exact quote.</p>
+        </div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="action-wrap">
+          <div class="stage-box">
+            <span class="step">2</span>
+            <strong>Policy actions</strong>
+            <p>Source-supported intervention frames: what, why, and how—with optional who, scope, and timing.</p>
+          </div>
+          <div class="theme-rail" aria-label="World Bank themes applied at the policy action level">World Bank themes</div>
+        </div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="stage-box">
+          <span class="step">3</span>
+          <strong>Policy packages</strong>
+          <p>Broader programs or strategic purposes that connect several policy actions.</p>
+        </div>
+      </div>
+      <div class="provenance" aria-label="Traceability chain">
+        <p>Traceability <span>Package → Actions → Tasks → Exact source quotations</span></p>
+      </div>
+    </section>
+
+    <section class="ontology" aria-labelledby="ontology-heading">
+      <h2 id="ontology-heading">What each stage does—and the object it produces</h2>
+      <div class="ontology-grid">
+        <article class="ontology-card">
+          <header>1. Task · source-grounded</header>
+          <p class="question">What executable activity does this passage state?</p>
+          <div class="stage-body">
+            <p class="assignment-note"><strong>Declared assignment:</strong> parallel scientist-routed Policy Discussion zones plus a separate Staff Appraisal reading; both emit the same object.</p>
+            <pre class="pseudo-code" aria-label="Task stage pseudocode"><code><span class="comment"># source roles remain separate</span>
+extract_tasks(
+  policy_discussion_zones, <span class="comment"># parallel</span>
+  staff_appraisal          <span class="comment"># separate reading</span>
+) → <span class="type">Task[]</span>
+
+<span class="type">Task</span> {
+  description             <span class="comment"># normalized executable activity</span>
+  actor                   <span class="comment"># named implementer</span>
+  source_voice            <span class="comment"># authorities | IMF staff</span>
+  stance                  <span class="comment"># reported | recommended</span>
+  status                  <span class="comment"># planned | ongoing | completed | unclear</span>
+  source_unit             <span class="comment"># paragraph / section</span>
+  exact_quote             <span class="comment"># verbatim evidence</span>
+  formal_names[]          <span class="comment"># laws | programs | institutions</span>
+  uncertainty?            <span class="comment"># explicit; never silently inferred</span>
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="ontology-card">
+          <header>2. Policy action · first synthesis</header>
+          <p class="question">What intervention—and what intent—connects these tasks?</p>
+          <div class="stage-body">
+            <p class="assignment-note"><strong>Declared assignment:</strong> one continuous document-level synthesis that constructs actions, resolves names, applies themes, and accounts for every task.</p>
+            <pre class="pseudo-code" aria-label="Policy action stage pseudocode"><code><span class="comment"># boundaries come from the tasks, not the taxonomy</span>
+construct_actions(
+  accepted_tasks,         <span class="comment"># verified task ledger</span>
+  world_bank_taxonomy     <span class="comment"># action-level classification</span>
+) → <span class="type">PolicyAction[]</span>
+
+<span class="type">PolicyAction</span> {
+  label                   <span class="comment"># normalized intervention name</span>
+  intent                  <span class="comment"># source-supported objective</span>
+  task_ids[]              <span class="comment"># grounded implementation steps</span>
+  responsible_actors[]?   <span class="comment"># implementers, not source voice</span>
+  scope?                  <span class="comment"># institution | sector | population | place</span>
+  timeframe?              <span class="comment"># explicit horizon only</span>
+  formal_names[]          <span class="comment"># initiatives | laws | programs</span>
+  themes[]                <span class="comment"># World Bank code + rationale</span>
+  grouping_rationale      <span class="comment"># why these tasks belong together</span>
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="ontology-card">
+          <header>3. Policy package · strategic rollup</header>
+          <p class="question">What broader program or purpose links these actions?</p>
+          <div class="stage-body">
+            <p class="assignment-note"><strong>Declared assignment:</strong> one rollup over accepted actions; an action may remain explicitly ungrouped rather than being forced into a package.</p>
+            <pre class="pseudo-code" aria-label="Policy package stage pseudocode"><code><span class="comment"># broader programmatic synthesis</span>
+construct_packages(
+  accepted_actions        <span class="comment"># verified action ledger</span>
+) → <span class="type">PolicyPackage[]</span>
+
+<span class="type">PolicyPackage</span> {
+  label                   <span class="comment"># umbrella program name</span>
+  purpose                 <span class="comment"># broader strategic objective</span>
+  action_ids[]            <span class="comment"># contributing actions</span>
+  responsible_actors[]?   <span class="comment"># optional plural implementers</span>
+  scope?                  <span class="comment"># institutional | sectoral | geographic</span>
+  timeframe?              <span class="comment"># explicit horizon only</span>
+  formal_names[]          <span class="comment"># official umbrella initiatives</span>
+  grouping_rationale      <span class="comment"># why these actions belong together</span>
+  theme_profile           <span class="comment"># derived from action classifications</span>
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="questions" aria-labelledby="questions-heading">
+      <h2 id="questions-heading">Questions to settle together</h2>
+      <p><b>1</b> Should every action require at least two tasks, or can a strongly named intervention stand alone?</p>
+      <p><b>2</b> How should we classify valid tasks deliberately left outside any policy action?</p>
+      <p><b>3</b> Where do IDB documents fit into this shared Task → Policy Action → Policy Package flow?</p>
+    </section>
+
+    <footer class="footnote">
+      <p>Danny’s workbook is the checked human reference for comparison and ontology design; scientifically justified differences remain visible rather than being silently forced into literal agreement.</p>
+    </footer>
+  </main>
+</body>
+</html>
